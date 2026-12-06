@@ -1,0 +1,11 @@
+{
+  "model_id": "localsr_diagnosis_v2_v2_seed1",
+  "file": "localsr_diagnosis_v2_v2_seed1.onnx",
+  "sha256": "6dc4be40432b1f9f165e893b3f3981bdd5571f092225330e9e983ac3663f4d69",
+  "size": 6958397,
+  "opset": 17,
+  "step": 32500,
+  "seed": 20261203,
+  "parity_max_abs_diff": 3.814697265625e-06,
+  "parity_passed": true
+}

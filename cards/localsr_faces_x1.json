@@ -1,0 +1,153 @@
+{
+ "name": "faces_a_nafnet32_s1",
+ "trainer": "localsr_train.faces",
+ "code_version": "unversioned",
+ "arch": "NAFNet",
+ "arm": "nafnet",
+ "stage": "restore",
+ "hyperparameters": {
+  "img_channel": 3,
+  "width": 32,
+  "middle_blk_num": 1,
+  "enc_blk_nums": [
+   1,
+   1,
+   1,
+   28
+  ],
+  "dec_blk_nums": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "scale": 1,
+ "params": 17111907,
+ "sha256": "bd27f3bc34bd04a9b8b15435e4530947aa201ac8481cd131f0696ec71b689527",
+ "input": "aligned 512x512 RGB float in [0, 1], 5-point FFHQ/facexlib template [[192.98138427734375, 239.94708251953125], [318.90277099609375, 240.193603515625], [256.6341552734375, 314.01934814453125], [201.2611541748047, 371.4104309082031], [313.08905029296875, 371.1512145996094]]; output 512x512 restored, 1x",
+ "spandrel": {
+  "version": "0.4.2",
+  "detected_as": "NAFNet",
+  "supports_half": false,
+  "input_range_in_model": "[0, 1]"
+ },
+ "usage": "face restoration; the app blends it with the input",
+ "training_steps": 40000,
+ "config_sha256": "66aeedf90c1e333387bda0a1746fd8ea0a7f07f4edc3c3429a807214e9a43a0e",
+ "manifest_sha256": "090f79330554d13700aabaeefad6eff97e398974824e365f9a8e002a2ee5f75e",
+ "datasets": [
+  {
+   "name": "pd-v1",
+   "manifest_sha256": "75037f14765e8290ec9aa50ea6123a10c7c994c3f01d4b99338eddd89eb8c9fc",
+   "weight": 0.5,
+   "splits": [
+    "train"
+   ]
+  },
+  {
+   "name": "synth-v1",
+   "manifest_sha256": "a721e3be0a169c04b955caba3c20bd743aba870b82a0f55e94d0f95aeb1aec59",
+   "weight": 0.5,
+   "splits": [
+    "train"
+   ]
+  }
+ ],
+ "data_identity": {
+  "sources": [
+   {
+    "name": "pd-v1",
+    "manifest_sha256": "75037f14765e8290ec9aa50ea6123a10c7c994c3f01d4b99338eddd89eb8c9fc",
+    "weight": 0.5,
+    "splits": [
+     "train"
+    ]
+   },
+   {
+    "name": "synth-v1",
+    "manifest_sha256": "a721e3be0a169c04b955caba3c20bd743aba870b82a0f55e94d0f95aeb1aec59",
+    "weight": 0.5,
+    "splits": [
+     "train"
+    ]
+   }
+  ],
+  "recipe_version": 1,
+  "degradation": {
+   "clean_p": 0.15,
+   "blur_max": 8.0,
+   "down_max": 8.0,
+   "noise_max": 25.0,
+   "damage_p": 0.2,
+   "jpeg": [
+    20,
+    95
+   ],
+   "grain_p": 0.6,
+   "grain_max": 16.0,
+   "fade_p": 0.4,
+   "cast_p": 0.35,
+   "look": {
+    "colour": 0.5,
+    "mono": 0.35,
+    "sepia": 0.15
+   }
+  },
+  "augment": {
+   "jitter": {
+    "p": 1.0,
+    "shift": 0.025,
+    "scale": 0.05,
+    "rotate": 3.0
+   },
+   "flip": 0.5
+  },
+  "size": 512
+ },
+ "val_metrics": {
+  "psnr": 30.03724818868825,
+  "l1": 0.025536736609259,
+  "images": 48,
+  "psnr_by_source": {
+   "pd-v1": 29.76769908083882,
+   "synth-v1": 30.30679729653768
+  },
+  "seconds": 5.694002891999844
+ },
+ "pretrained": {
+  "path": "faces_a_nafnet32_pilot.safetensors",
+  "sha256": "d4aa1348f8486cd612095d13a80b4fc14cdcfd6a8522e70ae8257a68123ad711",
+  "own_shippable": true,
+  "card_datasets": [
+   {
+    "name": "pd-v1",
+    "manifest_sha256": "75037f14765e8290ec9aa50ea6123a10c7c994c3f01d4b99338eddd89eb8c9fc",
+    "weight": 0.35,
+    "splits": [
+     "train"
+    ]
+   },
+   {
+    "name": "synth-v1",
+    "manifest_sha256": "a721e3be0a169c04b955caba3c20bd743aba870b82a0f55e94d0f95aeb1aec59",
+    "weight": 0.65,
+    "splits": [
+     "train"
+    ]
+   }
+  ],
+  "stage": "restore"
+ },
+ "loss_networks": [
+  {
+   "name": "DINOv2 ViT-S/14",
+   "licence": "Apache-2.0",
+   "trained_on": "LVD-142M (web images, not CC0)",
+   "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  }
+ ],
+ "shippable": true,
+ "licence_note": "trained only on public-domain photographs of long-dead sitters and Z-Image-Turbo (Apache-2.0) synthetic faces; no FFHQ, no face-recognition model",
+ "discriminator": "training only, not exported"
+}
