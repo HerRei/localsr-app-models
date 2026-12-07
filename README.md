@@ -1,5 +1,7 @@
 # LocalSR application models
 
+By Hermes Reisner · [localsr.com](https://localsr.com)
+
 Feature-specific checkpoints trained for [LocalSR](https://localsr.com) ([source](https://github.com/HerRei/local-upscale)), starting with `0.7.0`.
 
 LocalSR's general-purpose 4x `PULSE` upscalers (`Photo S`, `Photo M`, `Anime S`, and `Illustration S`) live in [HerRei/localsr-models](https://github.com/HerRei/localsr-models) under `CC BY 4.0`. This repository holds the checkpoints built specifically for LocalSR's restoration and inspection steps.
@@ -28,7 +30,7 @@ Check every download against [`SHA256SUMS`](SHA256SUMS). Per-model metadata and 
 
 ## Licence
 
-Licensed under the **[PolyForm Shield License 1.0.0](LICENSE)** — see [`NOTICE.md`](NOTICE.md) for the required notice, third-party credits, and media output clarifications:
+Copyright (c) 2026 Hermes Reisner. Licensed under the **[PolyForm Shield License 1.0.0](LICENSE)** — see [`NOTICE.md`](NOTICE.md) for the required notice, third-party credits, and media output clarifications:
 
 - **Free for your photos and videos (including commercial client work):** Restoring or upscaling images and videos in LocalSR does not compete with LocalSR. You keep full rights to your processed images and videos and may publish or sell them commercially.
 - **No competing apps, plugins, hosted APIs, or distillation:** You may not bundle, redistribute, or host these checkpoints in any competing upscaling, restoration, editing, or image-scoring software, plugin, or API service (paid or free), or use them or their outputs to train or distill another model, without written permission (`hermes.reisner@gmail.com`).
